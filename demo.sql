@@ -1,0 +1,16 @@
+INSERT INTO ylrc_automobile_information (id,create_time,update_time,introduce_name,daily_rental_rate) VALUES (1,NOW(),NOW(),'示例车 01',99);
+INSERT INTO ylrc_release_vehicle_information (id,create_time,update_time,vehicle_information,car_number,publish_status) VALUES (1,NOW(),NOW(),1,3,1);
+INSERT INTO ylrc_automobile_information (id,create_time,update_time,introduce_name,daily_rental_rate) VALUES (2,NOW(),NOW(),'示例车 02',100);
+INSERT INTO ylrc_release_vehicle_information (id,create_time,update_time,vehicle_information,car_number,publish_status) VALUES (2,NOW(),NOW(),2,1,1);
+INSERT INTO ylrc_automobile_information (id,create_time,update_time,introduce_name,daily_rental_rate) VALUES (3,NOW(),NOW(),'示例车 03',199);
+INSERT INTO ylrc_release_vehicle_information (id,create_time,update_time,vehicle_information,car_number,publish_status) VALUES (3,NOW(),NOW(),3,2,1);
+INSERT INTO ylrc_automobile_information (id,create_time,update_time,introduce_name,daily_rental_rate) VALUES (4,NOW(),NOW(),'示例车 04',200);
+INSERT INTO ylrc_release_vehicle_information (id,create_time,update_time,vehicle_information,car_number,publish_status) VALUES (4,NOW(),NOW(),4,0,1);
+INSERT INTO ylrc_automobile_information (id,create_time,update_time,introduce_name,daily_rental_rate) VALUES (5,NOW(),NOW(),'示例车 05',201);
+INSERT INTO ylrc_release_vehicle_information (id,create_time,update_time,vehicle_information,car_number,publish_status) VALUES (5,NOW(),NOW(),5,2,1);
+INSERT INTO ylrc_automobile_information (id,create_time,update_time,introduce_name,daily_rental_rate) VALUES (6,NOW(),NOW(),'示例车 06',300);
+INSERT INTO ylrc_release_vehicle_information (id,create_time,update_time,vehicle_information,car_number,publish_status) VALUES (6,NOW(),NOW(),6,1,1);
+INSERT INTO ylrc_automobile_information (id,create_time,update_time,introduce_name,daily_rental_rate) VALUES (7,NOW(),NOW(),'示例车 07',301);
+INSERT INTO ylrc_release_vehicle_information (id,create_time,update_time,vehicle_information,car_number,publish_status) VALUES (7,NOW(),NOW(),7,4,1);
+INSERT INTO ylrc_automobile_information (id,create_time,update_time,introduce_name,daily_rental_rate) VALUES (8,NOW(),NOW(),'示例车 08',150);
+INSERT INTO ylrc_release_vehicle_information (id,create_time,update_time,vehicle_information,car_number,publish_status) VALUES (8,NOW(),NOW(),8,5,0);

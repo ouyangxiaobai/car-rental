@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汽车租赁系统 · 日租筛选</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#152b46;font:17px system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1100px;margin:auto;padding:26px 34px}header,nav,.summary,.price,.group{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{font-weight:700;font-size:19px;color:#264f68}header small,footer{font-weight:400;font-size:16px;color:#50667a}
+h1{font-size:34px;margin:0} .summary{margin:23px 0 18px}.summary span{font-weight:650;color:#195368}
+button{font:inherit;cursor:pointer;background:white;color:#29405a;padding:10px 14px;border-radius:9px;border:1px solid #cfd9e4}
+button[aria-pressed=true]{background:#163c54;color:#fff;border-color:#163c54}button:focus-visible{outline:3px solid #db7730}
+#sort{color:#165550;border-color:#accac3;background:#e3f5ef}#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(213px,1fr));gap:14px;margin-top:21px}
+article{background:white;border-radius:14px;border:1px solid #dce4eb;padding:15px 18px;box-shadow:0 4px 8px #1e3c5410}
+article h2{font-size:19px;margin:0}svg{display:block;width:100%;max-width:215px;margin:2px auto}
+.price strong{font-size:25px}.price em{font-size:14px;font-weight:400;font-style:normal}
+.stock{background:#e6f6ef;color:#0f6654;padding:4px 9px;font-size:15px;border-radius:7px}
+.out{background:#fff0dc;color:#94461e}footer{margin-top:22px;padding-top:15px;border-top:1px solid #dae1ea}
+</style>
+<main>
+<header>汽车租赁系统　/　车辆列表<small>本地演示 · 虚构车型与库存</small></header>
+<div class="summary"><h1>按日租金选车</h1><span id="count" role="status"></span></div>
+<nav><div class="group" id="bands"><button>全部</button><button>低于 100 元</button><button>100–200 元</button><button>200–300 元</button><button>高于 300 元</button></div><button id="sort">价格从低到高 ↑</button></nav>
+<div id="list"></div>
+<footer>下方数字为每日租金和登记库存。本页只查询车辆，不受理预订。</footer>
+</main>
+<template id="card">
+<article><h2></h2>
+<svg aria-hidden="true" viewBox="0 0 240 86">
+<ellipse cx="120" cy="74" rx="102" ry="5" fill="#e4e9ee"/>
+<path d="M12 59 Q13 43 24 40 L54 34 L78 15 Q87 9 111 9 H135 Q153 10 166 22 L186 36 L216 43 Q229 47 229 63 L222 67 H18 Z" fill="currentColor"/>
+<path d="M65 35 L85 18 Q90 15 106 15 H113 V35 Z M120 15 H136 Q146 15 158 24 L172 35 H120 Z" fill="#dfeefa"/>
+<path d="M13 55 H227 L225 65 H16Z" fill="#0a2538" opacity=".17"/>
+<path d="M197 43 L218 48 L221 53 H205Z" fill="#fbe7a0"/><path d="M16 46H33L29 52H15Z" fill="#f8937d"/>
+<path d="M117 39V60M98 41H107M145 41H154" stroke="#142e40" opacity=".5" stroke-width="2"/>
+<g fill="#1d3043"><circle cx="56" cy="64" r="15"/><circle cx="184" cy="64" r="15"/></g>
+<g fill="#cedce5"><circle cx="56" cy="64" r="7"/><circle cx="184" cy="64" r="7"/></g>
+</svg>
+<div class="price"><strong></strong><span class="stock"></span></div></article></template>
+<script>
+const buttons=[...document.querySelectorAll('#bands button')], sort=document.querySelector('#sort')
+const palette=['#3f7c92','#c88143','#2c776a','#515a9a','#5485bc','#916b81','#52677a']
+let band=0,order=1,request=0
+async function load(){
+ const token=++request
+ const list=document.querySelector('#list'),count=document.querySelector('#count')
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===band)))
+ sort.textContent=order===1?'价格从低到高 ↑':'价格从高到低 ↓'
+ count.textContent='查询中…'
+ list.replaceChildren()
+ try{
+  const result=await fetch('/vehicles?band='+band+'&sort='+order)
+  if(!result.ok)throw new Error()
+  const rows=await result.json()
+  if(token!==request)return
+  count.textContent='找到 '+rows.length+' 条记录'
+  for(const row of rows){
+   const card=document.querySelector('#card').content.cloneNode(true)
+   card.querySelector('h2').textContent=row.name
+   card.querySelector('svg').style.color=palette[(row.id-1)%palette.length]
+   const price=card.querySelector('strong')
+   price.textContent='¥'+row.price
+   const unit=document.createElement('em');unit.textContent=' / 天';price.appendChild(unit)
+   const stock=card.querySelector('.stock')
+   stock.textContent='库存 '+row.stock
+   if(row.stock===0)stock.classList.add('out')
+   list.appendChild(card)
+  }
+ }catch(error){if(token===request)count.textContent='查询失败，请检查本地数据库'}
+}
+buttons.forEach((b,i)=>b.onclick=()=>{band=i;load()})
+sort.onclick=()=>{order=3-order;load()}
+load()
+</script></html>
